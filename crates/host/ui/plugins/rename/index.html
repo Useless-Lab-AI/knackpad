@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="rename.title">Batch rename</title>
+    <link rel="stylesheet" href="../../shared/app.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p id="empty" class="empty" hidden data-i18n="rename.empty">Select the files or folders to rename in File Explorer first, then open Batch rename from the panel.</p>
+    <div id="app" hidden>
+      <div class="bar">
+        <input id="template" type="text" value="{name}" spellcheck="false" />
+        <button class="chip" data-token="{name}" data-i18n="rename.name">Name</button>
+        <button class="chip" data-token="{n:2}" data-i18n="rename.number">Number</button>
+        <button class="chip" data-token="{date}" data-i18n="rename.today">Today</button>
+        <button class="chip" data-token="{mdate}" data-i18n="rename.modified">Date modified</button>
+        <span class="muted" data-i18n="rename.start">Start at</span>
+        <input id="start" type="number" value="1" />
+        <button id="apply-template" data-i18n="rename.apply">Apply to all</button>
+        <span class="spacer"></span>
+        <button id="search" data-i18n="rename.search">Find and replace</button>
+      </div>
+      <div class="panes">
+        <div id="editor" class="card"></div>
+        <div id="preview" class="card"></div>
+      </div>
+      <div class="bar bottom">
+        <span id="message" class="muted"></span>
+        <span class="spacer"></span>
+        <button id="undo" data-i18n="rename.undo">Undo last rename</button>
+        <button id="rename" class="primary" disabled data-i18n="rename.rename">Rename</button>
+      </div>
+    </div>
+    <script src="http://i18n.localhost/messages.js"></script>
+    <script src="../../shared/i18n.js"></script>
+    <script src="../../vendor/codemirror.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

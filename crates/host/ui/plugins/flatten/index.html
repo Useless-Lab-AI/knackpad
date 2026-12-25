@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="flatten.title">Flatten folders</title>
+    <link rel="stylesheet" href="../../shared/app.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bar">
+      <span id="folders" class="muted"></span>
+      <span class="spacer"></span>
+      <label for="conflict" data-i18n="flatten.conflict">Same name</label>
+      <select id="conflict">
+        <option value="skip" data-i18n="flatten.skip">Skip</option>
+        <option value="rename" data-i18n="flatten.rename">Rename</option>
+        <option value="replace" data-i18n="flatten.replace">Replace</option>
+      </select>
+    </div>
+    <div id="rows" class="card"></div>
+    <div class="bar bottom">
+      <span id="message" class="muted"></span>
+      <span class="spacer"></span>
+      <button id="undo" data-i18n="flatten.undo">Undo last flatten</button>
+      <button id="apply" class="primary" disabled data-i18n="flatten.apply">Flatten</button>
+    </div>
+    <script src="http://i18n.localhost/messages.js"></script>
+    <script src="../../shared/i18n.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

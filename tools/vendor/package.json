@@ -1,0 +1,21 @@
+{
+  "name": "knackpad-vendor-bundles",
+  "private": true,
+  "description": "Builds the browser bundles in crates/host/ui/vendor. Only needed when updating them.",
+  "scripts": {
+    "build": "pnpm run build:editor && pnpm run build:markdown",
+    "build:editor": "esbuild editor.js --bundle --minify --format=iife --global-name=KnackEditor --outfile=../../crates/host/ui/vendor/codemirror.js",
+    "build:markdown": "esbuild markdown.js --bundle --minify --format=iife --global-name=KnackMarkdown --outfile=../../crates/host/ui/vendor/markdown.js"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6",
+    "@codemirror/search": "^6",
+    "@codemirror/state": "^6",
+    "@codemirror/view": "^6",
+    "dompurify": "^3",
+    "marked": "^16"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25"
+  }
+}

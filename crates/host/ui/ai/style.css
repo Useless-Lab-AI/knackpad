@@ -1,0 +1,68 @@
+#reply {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  user-select: text;
+  cursor: auto;
+}
+
+#reply > :first-child {
+  margin-top: 0;
+}
+
+#reply.waiting::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+}
+
+#reply pre {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--control);
+  overflow: auto;
+}
+
+#reply code {
+  font: 13px/1.5 Consolas, "Microsoft YaHei UI", monospace;
+}
+
+#reply :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--control);
+}
+
+#reply blockquote {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+#reply table {
+  border-collapse: collapse;
+}
+
+#reply th,
+#reply td {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+}
+
+#reply a {
+  color: var(--accent);
+}

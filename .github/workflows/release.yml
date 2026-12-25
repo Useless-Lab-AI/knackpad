@@ -1,0 +1,27 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: cargo test --locked
+      - name: Build
+        run: cargo build --release --locked
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist && cp target/release/knackpad.exe dist/ && cd dist
+          sha256sum knackpad.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" knackpad.exe SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --title "Knackpad $GITHUB_REF_NAME" --generate-notes

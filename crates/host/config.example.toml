@@ -1,0 +1,137 @@
+# Knackpad configuration. Re-read every time the panel is summoned.
+
+# Language of the user interface: "auto" (that of Windows), "en", "zh-CN",
+# "zh-TW" or "ja".
+language = "auto"
+
+# What summons the panel: a mouse button ("middle", "x1", "x2") or a key
+# (a letter, a digit, "space", "`", "f1".."f24"), optionally with modifiers,
+# e.g. "ctrl+middle" or "ctrl+alt+k".
+trigger = "middle"
+
+# Programs (exe names) in which the trigger keeps its normal behaviour.
+exclude = []
+
+columns = 4
+rows = 3
+
+# Cells shown everywhere. They fill the grid row by row. `icon` is optional (an emoji). Actions:
+#   run  - start a program:        program = "...", args = ["..."]
+#   open - open a file/folder/URL: target = "..."
+#   keys - send a key combination: keys = "ctrl+shift+s"
+#   text - type text into the window that was active: text = "..."
+#   prompt - ask a language model (needs the [llm] section below):
+#            prompt = "..." may contain {selection} (selected text),
+#            {clipboard} and {files} (selected file paths, one per line).
+#            output = "window" (default) | "copy" | "replace" (paste the
+#            reply over the selection). Optional: system = "...",
+#            llm = "<provider name>".
+#   plugin - open a built-in tool on the files selected in File Explorer:
+#            plugin = "rename" (batch rename), "dedupe" (find duplicate files)
+#            or "flatten" (move all files out of a folder and remove it);
+#            plugin = "clipboard" shows the clipboard history
+
+[[cells]]
+label = "Notepad"
+icon = "📝"
+action = "run"
+program = "notepad.exe"
+
+[[cells]]
+label = "Downloads"
+icon = "📂"
+action = "open"
+target = "shell:Downloads"
+
+[[cells]]
+label = "Select all"
+icon = "🔲"
+action = "keys"
+keys = "ctrl+a"
+
+[[cells]]
+label = "Greeting"
+icon = "👋"
+action = "text"
+text = "Hello, Knackpad!"
+
+[[cells]]
+label = "Translate"
+icon = "🌐"
+action = "prompt"
+prompt = """
+Translate the text below into English. Reply with the translation only.
+
+{selection}"""
+
+[[cells]]
+label = "Polish"
+icon = "✨"
+action = "prompt"
+output = "replace"
+prompt = """
+Polish the text below. Keep its meaning and its language. Reply with the polished text only.
+
+{selection}"""
+
+[[cells]]
+label = "Clipboard"
+icon = "📋"
+action = "plugin"
+plugin = "clipboard"
+
+# Cells that only appear, below the ones above, while one of the listed
+# programs is in the foreground. `name` is the heading (default: the exe name).
+
+[[apps]]
+exe = ["explorer.exe"]
+name = "File Explorer"
+
+[[apps.cells]]
+label = "Batch rename"
+icon = "✏️"
+action = "plugin"
+plugin = "rename"
+
+[[apps.cells]]
+label = "Duplicates"
+icon = "🧹"
+action = "plugin"
+plugin = "dedupe"
+
+[[apps.cells]]
+label = "Flatten folders"
+icon = "📤"
+action = "plugin"
+plugin = "flatten"
+
+# Clipboard history: copied texts and images are kept on this computer, in
+# %LOCALAPPDATA%\knackpad\clipboard. Remove this section to record nothing.
+
+[clipboard]
+trigger = "ctrl+alt+v"
+max_items = 500
+
+# Language models used by prompt cells. API keys are NOT written here: enter
+# them in "AI settings" from the tray icon; they are kept in the Windows
+# Credential Manager.
+
+[llm]
+default = "claude"
+
+[llm.providers.claude]
+kind = "claude"
+model = "claude-opus-5-6"
+# proxy = "socks5h://127.0.0.1:1080"
+
+# Any service with an OpenAI-compatible API works with kind = "openai":
+#
+# [llm.providers.deepseek]
+# kind = "openai"
+# base_url = "https://api.deepseek.com/v1"
+# model = "deepseek-chat"
+#
+# [llm.providers.ollama]
+# kind = "openai"
+# base_url = "http://127.0.0.1:11434/v1"
+# model = "qwen3"

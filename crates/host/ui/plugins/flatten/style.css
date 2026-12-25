@@ -1,0 +1,55 @@
+#folders {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 65%;
+}
+
+#rows {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 14px 12px;
+}
+
+#rows .hint {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.move {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr) 110px;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  user-select: text;
+}
+
+.move:last-child {
+  border-bottom: 0;
+}
+
+.move .from,
+.move .to {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.move .from,
+.move .arrow {
+  color: var(--muted);
+}
+
+.move .badge {
+  color: var(--warn);
+  font-size: 12px;
+  text-align: right;
+}
+
+.move.skipped .to {
+  color: var(--muted);
+  text-decoration: line-through;
+}

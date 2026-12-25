@@ -1,0 +1,152 @@
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#template {
+  width: 220px;
+  font-family: Consolas, "Microsoft YaHei UI", monospace;
+}
+
+#start {
+  width: 64px;
+}
+
+.panes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 0 14px 12px;
+  min-height: 0;
+}
+
+#editor {
+  min-height: 0;
+  user-select: text;
+}
+
+#editor .cm-editor {
+  height: 100%;
+  outline: none;
+}
+
+#editor .cm-scroller {
+  font: 13px/1.6 Consolas, "Microsoft YaHei UI", monospace;
+}
+
+/* CodeMirror draws its own caret and selection; its defaults are black and
+   pale, which disappear on a dark surface. */
+#editor .cm-cursor,
+#editor .cm-dropCursor {
+  border-left: 2px solid var(--accent);
+  margin-left: -1px;
+}
+
+#editor .cm-selectionBackground {
+  background: color-mix(in srgb, var(--accent) 38%, transparent) !important;
+}
+
+#editor .cm-selectionMatch {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+#editor .cm-searchMatch {
+  background: color-mix(in srgb, var(--warn) 35%, transparent);
+  outline: 1px solid var(--warn);
+}
+
+#editor .cm-searchMatch-selected {
+  background: color-mix(in srgb, var(--warn) 65%, transparent);
+}
+
+#editor .cm-content {
+  padding: 6px 0;
+  caret-color: var(--accent);
+}
+
+#editor .cm-line {
+  padding: 0 10px;
+}
+
+#editor .cm-gutters {
+  background: transparent;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+}
+
+#editor .cm-activeLine,
+#editor .cm-activeLineGutter {
+  background: var(--control);
+}
+
+#editor .cm-panels {
+  background: var(--bg);
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+
+#editor .cm-panel.cm-search {
+  padding: 8px;
+}
+
+#editor .cm-textfield {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+#editor .cm-button {
+  background: var(--control);
+  color: var(--text);
+  border: 0;
+  border-radius: 6px;
+}
+
+#preview {
+  overflow: auto;
+  padding: 6px 0;
+}
+
+#preview .hint {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.change {
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--line);
+  user-select: text;
+}
+
+.change:last-child {
+  border-bottom: 0;
+}
+
+.change .old {
+  color: var(--muted);
+  text-decoration: line-through;
+  word-break: break-all;
+}
+
+.change .new {
+  word-break: break-all;
+}
+
+.change .new::before {
+  content: "→ ";
+  color: var(--muted);
+}
+
+.change .badge {
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--warn);
+}
+
+.change.blocked .new {
+  color: var(--warn);
+}

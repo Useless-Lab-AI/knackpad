@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "panel",
+  "description": "Lets the panel and plugin windows use core APIs such as events",
+  "windows": ["panel", "rename-*", "dedupe-*", "flatten-*", "ai-*", "clipboard", "settings"],
+  "permissions": ["core:default"]
+}
